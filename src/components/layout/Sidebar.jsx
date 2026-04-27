@@ -14,7 +14,7 @@ const Sidebar = () => {
     { name: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
     { name: "Patient Details", icon: Users, path: "/patients" },
     { name: "Alerts", icon: BellRing, path: "/alerts" },
-    { name: "Medicine schedule", icon: ClipboardList, path: "/schedule" },
+    { name: "Medicine schedule", icon: ClipboardList, path: "/medicine-schedule" },
     { name: "Settings", icon: Settings, path: "/settings" },
   ];
 

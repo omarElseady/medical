@@ -31,6 +31,13 @@ mock.onPost("/login").reply((config) => {
   // لو أي باسورد تاني، اطرده!
   return [401, { message: "Invalid credentials" }];
 });
+mock.onGet("/medicine-schedule").reply(200, Array(10).fill({
+  name: "Medication A",
+  dosage: "500mg, Twice Daily",
+  time: "8:00 AM, 8:00 PM",
+  patientName: "Patient 1",
+  notes: "Take with food"
+}));
 
 // 2. مسار التحقق من الجلسة (/me)
 mock.onGet("/me").reply(() => {
@@ -67,7 +74,9 @@ mock.onPost("/refresh-token").reply(() => {
   isLoggedIn = true;
   return [200, { message: "Token refreshed" }];
 });
-
+mock.onPost("/medicine").reply(200, { message: "Created" });
+mock.onPut(/\/medicine\/\d+/).reply(200, { message: "Updated" });
+mock.onDelete(/\/medicine\/\d+/).reply(200, { message: "Deleted" });
 console.log("🚀 Mock Backend is Running Perfectly now!");
 
 export default mock;
