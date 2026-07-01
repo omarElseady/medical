@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  energy-meter-frontend:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_FIREBASE_API_KEY=your_api_key_here
+      # ضيف هنا باقي الـ Environment variables الخاصة بـ Firebase
+    restart: always
